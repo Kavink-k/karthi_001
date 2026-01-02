@@ -4,11 +4,17 @@ import { useState } from 'react';
 function App() {
   const [mainImageIndex, setMainImageIndex] = useState(0);
   const phoneNumber = '8248850063';
+  // Use images from the `public/` folder
+  // Files are served from the project root by Vite, so reference them with a leading '/'
   const images = [
-    'https://www.instagram.com/__manufacture__defect/p/C3SfKN5RGPM/',
-    'https://www.instagram.com/__manufacture__defect/p/DDjJmZYzCNx/',
-    'https://www.instagram.com/__manufacture__defect/p/C3PJ_PPRWNi/',
-    'https://www.instagram.com/__manufacture__defect/p/DEPmhVJTIz4/',
+        '/WhatsApp Image 2026-01-02 at 10.10.49 PM (1).jpeg',
+            '/WhatsApp Image 2026-01-02 at 10.10.48 PM (1).jpeg',
+            '/WhatsApp Image 2026-01-02 at 10.10.48 PM (2).jpeg',
+
+
+    '/WhatsApp Image 2026-01-02 at 10.10.48 PM.jpeg',
+
+    '/WhatsApp Image 2026-01-02 at 10.10.49 PM.jpeg',
   ];
 
   const handleClaim = () => {
@@ -21,7 +27,7 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <ShoppingCart className="text-white" size={28} />
-            <span className="text-white font-bold text-2xl">LoveKart</span>
+            <span className="text-white font-bold text-2xl">KarthiKart</span>
           </div>
           <div className="text-white text-sm">
             <span className="font-semibold">Special Limited Edition</span> 🎁
@@ -32,30 +38,39 @@ function App() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-4">
-            <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-8 flex items-center justify-center min-h-[500px] border-2 border-gray-200 relative overflow-hidden">
-              <div className="text-center">
-                <p className="text-gray-600 text-lg font-semibold mb-2">Photo Gallery</p>
-                <p className="text-gray-500 text-sm">Click thumbnails below to view</p>
-                <div className="mt-8 w-48 h-48 mx-auto bg-gray-200 rounded-lg flex items-center justify-center">
-                  <span className="text-gray-400">Image Preview</span>
+              <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6 min-h-[500px] border-2 border-gray-200 relative overflow-hidden">
+                <div className="w-full">
+                  {/* Removed title and instruction text as requested */}
+                  {/* Main image: show at natural/full size. Allow scrolling if image is larger than container. */}
+                  {/* Main image: responsive sizing using viewport units/percent so it adapts on mobile */}
+                  <div
+                    className="mt-2 w-full rounded-lg overflow-auto bg-gray-50 flex items-center justify-center"
+                    style={{ height: '60vh', maxHeight: '70vh' }}
+                  >
+                    <img
+                      src={images[mainImageIndex]}
+                      alt={`Photo ${mainImageIndex + 1}`}
+                      className="max-w-full max-h-full object-contain"
+                      style={{ width: '100%', height: 'auto' }}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
             <div className="space-y-3">
-              <div className="grid grid-cols-4 gap-2">
+              {/* Thumbnails: responsive grid and heights using viewport percentages */}
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
                 {images.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setMainImageIndex(idx)}
-                    className={`relative p-2 h-20 rounded cursor-pointer transition ${
-                      mainImageIndex === idx ? 'border-4 border-blue-500 bg-blue-100' : 'border-2 border-gray-300 bg-gray-100 hover:bg-gray-200'
+                    className={`relative p-0 rounded cursor-pointer transition overflow-hidden ${
+                      mainImageIndex === idx ? 'ring-4 ring-blue-300 bg-blue-50' : 'border-2 border-gray-300 bg-gray-100 hover:bg-gray-200'
                     }`}
                     title={`Image ${idx + 1}`}
+                    style={{ height: '10vh', minHeight: '56px' }}
                   >
-                    <div className="w-full h-full flex items-center justify-center">
-                      <span className="text-xs font-semibold text-gray-600">Photo {idx + 1}</span>
-                    </div>
+                    <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover rounded" />
                   </button>
                 ))}
               </div>
@@ -188,6 +203,7 @@ function App() {
         <div className="mt-8 bg-white rounded-lg border p-6">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Customer Reviews</h2>
           <div className="space-y-4">
+            {/* Mom */}
             <div className="border-b pb-4">
               <div className="flex items-center space-x-2 mb-2">
                 <div className="flex">
@@ -195,12 +211,43 @@ function App() {
                     <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
                   ))}
                 </div>
-                <span className="font-semibold">Best Purchase Ever!</span>
+                <span className="font-semibold">Amazing Companion</span>
               </div>
-              <p className="text-gray-600 text-sm mb-2">By: Future You 😉</p>
+              <p className="text-gray-600 text-sm mb-2">By: Mom</p>
               <p className="text-gray-700">
-                "Can't believe this is FREE! Amazing quality, great features, and zero maintenance. Highly recommended!
-                Already planning to keep this for a lifetime. 10/10 would definitely choose again!"
+                "Sweet, reliable, and always there to listen. Such a thoughtful presence — love it!"
+              </p>
+            </div>
+
+            {/* Dad */}
+            <div className="border-b pb-4">
+              <div className="flex items-center space-x-2 mb-2">
+                <div className="flex">
+                  {[1,2,3,4,5].map((i) => (
+                    <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="font-semibold">Solid Choice</span>
+              </div>
+              <p className="text-gray-600 text-sm mb-2">By: Dad</p>
+              <p className="text-gray-700">
+                "Practical, dependable, and surprisingly funny. Gets along with the family very well."
+              </p>
+            </div>
+
+            {/* Sister */}
+            <div className="border-b pb-4">
+              <div className="flex items-center space-x-2 mb-2">
+                <div className="flex">
+                  {[1,2,3,4,5].map((i) => (
+                    <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="font-semibold">Totally Gets You</span>
+              </div>
+              <p className="text-gray-600 text-sm mb-2">By: Sister</p>
+              <p className="text-gray-700">
+                "So much fun and always up for an adventure. Definitely one of the best 'free' finds!"
               </p>
             </div>
           </div>
@@ -223,7 +270,7 @@ function App() {
       <footer className="bg-gray-900 text-white mt-16 py-8">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <p className="text-gray-400">Made with ❤️ for someone special</p>
-          <p className="text-sm text-gray-500 mt-2">© 2026 LoveKart - Where Love is Always Free</p>
+          <p className="text-sm text-gray-500 mt-2">© 2026 KarthiKart - Where Love is Always Free</p>
         </div>
       </footer>
     </div>
